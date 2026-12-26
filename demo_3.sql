@@ -135,3 +135,119 @@ ON e.dept_id = d.d_id
 GROUP BY d.d_id, d.d_name
 ORDER BY avg_salary DESC
 LIMIT 1;
+
+CREATE TABLE student (
+    s_id INT PRIMARY KEY,
+    s_name VARCHAR(50),
+    age INT,
+    city VARCHAR(50)
+);
+
+INSERT INTO student (s_id, s_name, age, city)
+VALUES
+(1, 'Rahul', 21, 'Pune'),
+(2, 'Priya', 22, 'Mumbai'),
+(3, 'Amit', 20, 'Pune'),
+(4, 'Sneha', 23, 'Nashik'),
+(5, 'Karan', 21, 'Mumbai'),
+(6, 'Neha', 22, 'Pune'),
+(7, 'Rohan', 24, 'Delhi'),
+(8, 'Pooja', 20, 'Nashik');
+
+select * from student;
+
+CREATE TABLE course (
+    c_id INT PRIMARY KEY,
+    c_name VARCHAR(50),
+    fees INT
+); 
+
+INSERT INTO course (c_id, c_name, fees)
+VALUES
+(101, 'Python', 15000),
+(102, 'Java', 20000),
+(103, 'SQL', 10000),
+(104, 'Web Development', 25000),
+(105, 'Data Science', 30000),
+(106, 'Cloud Computing', 35000);
+
+select * from course;
+
+CREATE TABLE enrollment (
+    en_id INT PRIMARY KEY,
+    s_id INT,
+    c_id INT,
+    marks INT,
+    FOREIGN KEY (s_id) REFERENCES student(s_id),
+    FOREIGN KEY (c_id) REFERENCES course(c_id)
+);
+
+INSERT INTO enrollment (en_id, s_id, c_id, marks)
+VALUES
+(1, 1, 101, 85),
+(2, 2, 102, 90),
+(3, 3, 103, 75),
+(4, 4, 104, 88),
+(5, 5, 101, 65),
+(6, 6, 105, 92),
+(7, 1, 103, 80),
+(8, 7, 102, 70),
+(9, 8, 104, 95);
+
+select * from enrollment;
+
+-- Q1. Display student names and ages of students who are older than 21.
+select s_name,age
+FROM student 
+WHERE age > 21;
+
+-- Q2. Find the second-highest course fee.
+select max(fees)
+from course
+where fees < (
+    select max(fees)
+    from course
+);
+
+-- Q3. Display student names along with their course names.
+SELECT s.s_name , c.c_name 
+from student as s
+INNER JOIN enrollment as e
+on s.s_id = e.s_id
+INNER JOIN course as c
+on e.c_id = c.c_id;
+
+-- Q4. Find the total number of students enrolled in each course.
+select c.c_name,count(s.s_id) as total_Students
+from student as s 
+INNER JOIN enrollment as e
+on s.s_id = e.s_id
+INNER JOIN course as c
+on e.c_id = c.c_id
+GROUP BY c.c_name;
+
+-- Q5. Display students who scored more than the average marks.
+SELECT marks, s_id 
+from enrollment 
+where marks > (
+    select avg(marks)
+    from enrollment
+);
+
+SELECT avg(marks) from enrollment;
+
+-- Q6. Find students who have enrolled in more than one course.
+SELECT s.s_name, COUNT(e.c_id) AS total_courses
+FROM student AS s
+INNER JOIN enrollment AS e
+ON s.s_id = e.s_id
+GROUP BY s.s_id, s.s_name
+HAVING COUNT(e.c_id) > 1;
+
+-- Q7. Display the course name with the highest enrollment.
+
+-- Q8. Find students who are not enrolled in any course.
+
+-- Q9. Display student names and course names where marks are greater than 80.
+
+-- Q10. Find students whose marks are greater than the average marks of their respective courses.
