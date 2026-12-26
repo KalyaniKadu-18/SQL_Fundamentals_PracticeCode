@@ -29,6 +29,21 @@
       "database": "practice",
       "username": "root",
       "password": "Kalyani18@"
+    },
+    {
+      "mysqlOptions": {
+        "authProtocol": "default",
+        "enableSsl": "Disabled"
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "localhost",
+      "port": 3306,
+      "driver": "MySQL",
+      "name": "Demo",
+      "database": "com",
+      "username": "root",
+      "askForPassword": true
     }
   ]
 }

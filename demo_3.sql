@@ -72,3 +72,66 @@ select max(sal)
 from emp
 where sal < (select max(sal)
 from emp);
+
+-- 3. Display the department-wise total salary.
+select e.sal,d.d_name
+from emp as e
+inner join dept as d
+on e.dept_id = d.d_id;
+
+-- 4. Find the departments having more than two employees.
+select d.d_name,count(e.e_name) as total_emp
+from dept as d
+left join emp as e
+on e.dept_id = d.d_id
+group by d.d_id,d.d_name
+having count(e.e_id) > 2;
+
+-- 5. Display employee names along with their department names.
+select e.e_name , d.d_name
+from emp as e
+inner join dept as d
+on e.dept_id = d.d_id;
+
+-- 6. Find employees who are earning more than the average salary of all employees.
+select e_name ,sal 
+from emp
+where sal < 
+(select  avg(sal)
+from emp );
+
+select avg(sal)
+from emp;
+
+-- Q7. Display employees who are not assigned to any project.
+select e.e_name , p.p_name
+from pro as p
+left join emp as e
+on e.e_id = p.e_id
+where p.p_id is null;
+
+-- Q8. Find the highest-paid employee in each department.
+select e.sal as max_sal , e.e_name , d.d_name
+from emp as e
+inner join dept as d
+on e.dept_id = d.d_id
+where e.sal = (select max(e2.sal)
+from emp as e2
+    WHERE e2.dept_id = e.dept_id
+); 
+
+-- 9.Display employee names along with their manager names.
+SELECT e.e_name AS employee_name,
+       m.e_name AS manager_name
+FROM emp AS e
+LEFT JOIN emp AS m
+ON e.m_id = m.e_id;
+
+-- 10.Find the department name having the highest average salary.
+SELECT d.d_name, AVG(e.sal) AS avg_salary
+FROM emp AS e
+INNER JOIN dept AS d
+ON e.dept_id = d.d_id
+GROUP BY d.d_id, d.d_name
+ORDER BY avg_salary DESC
+LIMIT 1;
